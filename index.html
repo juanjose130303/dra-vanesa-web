@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dra. Vanesa Gutiérrez - Odontología Estética Premium en Bucaramanga. Diseño de sonrisa, lentes cerámicos e implantes de lujo.">
+<meta name="keywords" content="diseño de sonrisa Bucaramanga, lentes cerámicos, odontología estética, clínica dental premium">
+<title>Dra. Vanesa Gutiérrez · Odontología Estética Premium · Bucaramanga</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Syne:wght@300;400;500;600;700;800&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:    #07060A;
+  --ink2:   #0F0D14;
+  --ink3:   #161420;
+  --gold:   #C4A35A;
+  --gold2:  #D9BC84;
+  --gold3:  #EDD9AA;
+  --white:  #F5F2EC;
+  --gray:   #A09890;
+  --border: rgba(196,163,90,.14);
+  --glass:  rgba(245,242,236,.04);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--ink);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:auto;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:9998;
+  pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px 256px;
+}
+
+/* ── PROGRESS BAR ── */
+#progress{
+  position:fixed;top:0;left:0;z-index:99997;
+  height:2px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold3));
+  transition:width .1s linear;
+}
+
+/* ── CURSOR ── */
+@media (pointer:fine) and (hover:hover) {
+  body{cursor:none}
+  #crsr{position:fixed;top:0;left:0;z-index:99999;pointer-events:none;will-change:transform}
+  #crsr .c-dot{
+    width:6px;height:6px;background:var(--gold);border-radius:50%;
+    position:absolute;transform:translate(-50%,-50%);
+    transition:transform .15s,background .3s,width .3s,height .3s;
+  }
+  #crsr .c-ring{
+    width:36px;height:36px;border:1.5px solid rgba(196,163,90,.45);border-radius:50%;
+    position:absolute;transform:translate(-50%,-50%);
+    transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),
+                opacity .35s,border-color .35s,background .3s;
+  }
+  body.hov #crsr .c-ring{
+    width:54px;height:54px;
+    border-color:rgba(196,163,90,.8);
+    background:rgba(196,163,90,.06);
+  }
+  body.hov #crsr .c-dot{transform:translate(-50%,-50%) scale(0);opacity:0}
+  body.cursor-text #crsr .c-ring{width:80px;height:80px;border-color:rgba(196,163,90,.3)}
+  body.cursor-drag #crsr .c-ring{width:64px;height:64px;border-color:var(--gold);background:rgba(196,163,90,.1)}
+  body.cursor-drag #crsr .c-dot{transform:translate(-50%,-50%) scale(1.5)}
+}
+
+/* ── LOADER ── */
+#loader{
+  position:fixed;inset:0;z-index:99990;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:32px;
+  transition:opacity .8s ease;
+}
+.loader-logo{
+  font-family:'Cormorant',serif;
+  font-size:clamp(24px,3vw,36px);
+  font-weight:300;letter-spacing:6px;
+  color:var(--white);opacity:0;
+  text-transform:uppercase;
+  animation:loaderFade .6s ease .2s forwards;
+}
+@keyframes loaderFade{to{opacity:1}}
+.loader-logo em{font-style:italic;color:var(--gold)}
+.loader-bar-wrap{width:240px;height:1px;background:rgba(196,163,90,.15);overflow:hidden}
+.loader-bar{width:0%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold3));transition:width .1s linear}
+.loader-pct{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:rgba(196,163,90,.5)}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  padding:22px 56px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .5s,padding .4s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled{
+  background:rgba(7,6,10,.92);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  padding:16px 56px;
+  border-color:var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant',serif;
+  font-size:17px;font-weight:400;letter-spacing:3px;
+  color:var(--white);text-decoration:none;
+  text-transform:uppercase;
+}
+.nav-logo em{font-style:italic;color:var(--gold)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{
+  font-family:'Syne',sans-serif;
+  color:rgba(245,242,236,.5);text-decoration:none;
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;
+  transition:color .3s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta-btn{
+  font-family:'Syne',sans-serif;
+  background:var(--gold);color:var(--ink);
+  padding:10px 26px;font-size:11px;
+  letter-spacing:2.5px;text-transform:uppercase;font-weight:700;
+  text-decoration:none;
+  transition:background .3s,transform .2s;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.nav-cta-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 56px 80px;
+  background:var(--ink);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(196,163,90,.09) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 70% at 20% 90%, rgba(196,163,90,.04) 0%, transparent 50%),
+    linear-gradient(160deg,#0a0812 0%,#07060a 50%,#0c0b10 100%);
+}
+
+/* ── HERO BG IMAGE ── */
+.hero-bg-img{
+  position:absolute;inset:0;z-index:0;
+  background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center 20%;
+  opacity:.07;
+  mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.3) 70%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.3) 70%, transparent 100%);
+}
+
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(80px);pointer-events:none;opacity:0;
+  transition:opacity 1s ease;
+}
+.orb1{width:500px;height:500px;background:rgba(196,163,90,.07);top:-100px;right:-50px}
+.orb2{width:300px;height:300px;background:rgba(196,163,90,.05);bottom:100px;left:10%}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(196,163,90,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,163,90,.04) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black,transparent);
+}
+.hero-eyebrow{
+  font-family:'Syne',sans-serif;
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;font-weight:500;
+  display:flex;align-items:center;gap:18px;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .6s ease, transform .6s ease;
+  position:relative;z-index:2;
+}
+.hero-eyebrow::before{content:'';width:44px;height:1px;background:var(--gold)}
+.hero-title{
+  font-family:'Cormorant',serif;
+  font-size:clamp(56px,10vw,140px);
+  font-weight:300;line-height:.92;
+  letter-spacing:-2px;color:var(--white);
+  margin-bottom:0;overflow:hidden;
+  position:relative;z-index:2;
+}
+.hero-title .word{display:inline-block;opacity:0;transform:translateY(100%);transition:transform 1.2s cubic-bezier(.2,.9,.3,1.1), opacity 1s ease;}
+.hero-title .word.revealed{opacity:1;transform:translateY(0)}
+.hero-title em{font-style:italic;color:var(--gold2);display:block}
+.hero-title .indent{padding-left:clamp(60px,10vw,180px)}
+.hero-divider{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;margin:48px 0;
+  transition:opacity 1s ease .5s;
+  position:relative;z-index:2;
+}
+.hero-divider.revealed{opacity:.3}
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s ease .7s, transform .8s ease .7s;
+  position:relative;z-index:2;
+}
+.hero-bottom.revealed{opacity:1;transform:translateY(0)}
+.hero-desc{
+  max-width:400px;font-size:14px;line-height:1.95;
+  color:rgba(245,242,236,.45);font-weight:300;
+}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--gold);color:var(--ink);
+  padding:17px 44px;
+  font-family:'Syne',sans-serif;
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;
+  text-decoration:none;position:relative;overflow:hidden;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:transform .2s,background .3s;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.2);
+  transform:translateX(-110%) skewX(-10deg);
+  transition:transform .5s ease;
+}
+.btn-primary:hover{transform:translateY(-2px);background:var(--gold2)}
+.btn-primary:hover::after{transform:translateX(110%) skewX(-10deg)}
+.btn-ghost{
+  font-family:'Syne',sans-serif;
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;
+  color:rgba(245,242,236,.45);text-decoration:none;
+  display:flex;align-items:center;gap:12px;
+  transition:color .3s;
+}
+.btn-ghost:hover{color:var(--gold)}
+.btn-ghost::after{content:'↓';font-size:14px}
+.hero-stats{display:flex;gap:48px}
+.hero-stat .n{font-family:'Cormorant',serif;font-size:32px;font-style:italic;color:var(--gold2);line-height:1}
+.hero-stat .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,242,236,.3);margin-top:4px}
+
+/* ── MARQUEE ── */
+.marquee{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:20px 0;overflow:hidden;
+  background:rgba(245,242,236,.015);
+}
+.mq-track{display:flex;width:max-content;animation:mq 25s linear infinite}
+.mq-item{
+  font-family:'Syne',sans-serif;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,242,236,.3);padding:0 40px;white-space:nowrap;
+  display:flex;align-items:center;gap:40px;font-weight:500;
+}
+.mq-item::after{content:'✦';color:var(--gold);font-size:7px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ── SECTION BASE ── */
+.section-pad{padding:120px 56px}
+.s-label{
+  font-family:'Syne',sans-serif;
+  font-size:11px;letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+  display:flex;align-items:center;gap:16px;margin-bottom:20px;
+}
+.s-label::before{content:'';width:32px;height:1px;background:var(--gold)}
+.s-title{
+  font-family:'Cormorant',serif;
+  font-size:clamp(34px,5vw,62px);font-weight:300;
+  color:var(--white);line-height:1.1;
+}
+.s-title em{font-style:italic;color:var(--gold2)}
+
+/* REVEAL ANIMATION */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv-d1{transition-delay:.1s}
+.rv-d2{transition-delay:.2s}
+.rv-d3{transition-delay:.3s}
+.rv-d4{transition-delay:.4s}
+
+/* ── ABOUT DOCTOR ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.about-visual{
+  position:relative;height:580px;
+  background:linear-gradient(145deg,var(--ink2),var(--ink3));
+  border:1px solid var(--border);overflow:hidden;
+}
+.about-visual::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(196,163,90,.12),transparent 60%);
+}
+/* Real doctor image */
+.about-visual-img{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80&auto=format&fit=crop&crop=top');
+  background-size:cover;
+  background-position:center top;
+  opacity:.9;
+}
+.about-visual-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom, transparent 40%, var(--ink2) 100%);
+}
+.about-float{
+  position:absolute;bottom:28px;left:24px;right:24px;z-index:2;
+  background:rgba(7,6,10,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);padding:20px 24px;
+  display:flex;justify-content:space-between;
+}
+.about-float-item .n{font-family:'Cormorant',serif;font-size:26px;font-style:italic;color:var(--gold2)}
+.about-float-item .l{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,242,236,.3);margin-top:3px}
+.about-badge{
+  position:absolute;top:28px;right:24px;z-index:2;
+  background:rgba(7,6,10,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(196,163,90,.4);padding:12px 18px;
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);font-weight:600;
+}
+.about-text .s-title{margin-bottom:28px}
+.about-p{font-size:14px;color:rgba(245,242,236,.5);line-height:1.95;font-weight:300;margin-bottom:14px}
+.cert-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.cert{
+  border:1px solid var(--border);
+  font-family:'Syne',sans-serif;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  padding:7px 16px;color:rgba(245,242,236,.5);
+  transition:border-color .3s,color .3s;
+}
+.cert.gold{border-color:rgba(196,163,90,.4);color:var(--gold)}
+.cert:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── SERVICES ── */
+.services-bg{background:var(--ink2)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:64px}
+.svc-card{
+  background:var(--glass);border:1px solid var(--border);
+  padding:48px 36px;position:relative;overflow:hidden;
+  transition:border-color .4s,background .4s;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 50% 0%,rgba(196,163,90,.08),transparent 60%);
+  opacity:0;transition:opacity .4s;
+}
+.svc-card:hover{border-color:rgba(196,163,90,.35);background:rgba(196,163,90,.03)}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover .svc-arrow{transform:translateX(6px);color:var(--gold)}
+.svc-num{
+  font-family:'Cormorant',serif;font-size:56px;font-weight:300;font-style:italic;
+  color:rgba(196,163,90,.08);position:absolute;top:20px;right:24px;line-height:1;
+  transition:color .4s;
+}
+.svc-card:hover .svc-num{color:rgba(196,163,90,.15)}
+.svc-icon{width:44px;height:44px;margin-bottom:24px;display:block;object-fit:cover;border-radius:2px;opacity:.9}
+.svc-icon-img{
+  width:64px;height:64px;object-fit:cover;margin-bottom:24px;
+  display:block;border-radius:2px;opacity:.85;
+  filter:brightness(.9) contrast(1.05);
+  transition:opacity .4s;
+}
+.svc-card:hover .svc-icon-img{opacity:1}
+.svc-name{font-family:'Cormorant',serif;font-size:24px;font-weight:400;color:var(--white);margin-bottom:12px}
+.svc-desc{font-size:13px;color:rgba(245,242,236,.4);line-height:1.85;font-weight:300;margin-bottom:24px}
+.svc-arrow{font-size:18px;color:rgba(245,242,236,.2);transition:transform .3s,color .3s;display:inline-block}
+.svc-line{
+  position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s ease;
+}
+.svc-card:hover .svc-line{transform:scaleX(1)}
+
+/* ── BEFORE/AFTER ── */
+.ba-section{padding:120px 56px}
+.ba-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.ba-sub{max-width:320px;font-size:13px;color:rgba(245,242,236,.4);line-height:1.85;font-weight:300}
+.ba-container{
+  position:relative;height:520px;overflow:hidden;
+  border:1px solid var(--border);cursor:ew-resize;
+  user-select:none;select:none;
+  background:#0a0810;
+}
+.ba-side{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background-size:cover;background-position:center;
+}
+.ba-after{
+  background-image:url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=85&auto=format&fit=crop');
+}
+.ba-before{
+  background-image:url('https://images.unsplash.com/photo-1588776814546-ec7e0d3c4b41?w=1200&q=85&auto=format&fit=crop');
+  clip-path:inset(0 50% 0 0);
+}
+/* Dark tint on before side */
+.ba-before::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(7,6,10,.35);
+  filter:saturate(.3) sepia(.4);
+}
+/* Subtle color grade on after */
+.ba-after::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(196,163,90,.04);
+}
+.ba-handle-line{
+  position:absolute;top:0;bottom:0;
+  width:2px;background:var(--gold);left:50%;
+  transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 24px rgba(196,163,90,.5);
+  z-index:10;
+}
+.ba-handle-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--ink);font-weight:700;
+  box-shadow:0 0 40px rgba(196,163,90,.6);
+  flex-shrink:0;letter-spacing:1px;
+  font-family:'Syne',sans-serif;
+}
+.ba-tag{
+  position:absolute;bottom:24px;z-index:10;
+  background:rgba(7,6,10,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;padding:8px 16px;color:var(--white);
+}
+.ba-tag.left{left:24px}
+.ba-tag.right{right:24px}
+.ba-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.ba-case{
+  background:var(--ink2);border:1px solid var(--border);
+  padding:28px 24px;transition:border-color .3s,transform .3s;
+}
+.ba-case:hover{border-color:rgba(196,163,90,.3);transform:translateY(-4px)}
+.ba-case-tag{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.ba-case-name{font-family:'Cormorant',serif;font-size:18px;color:var(--white);margin-bottom:5px}
+.ba-case-detail{font-size:12px;color:rgba(245,242,236,.3);font-weight:300}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.team-card{
+  position:relative;overflow:hidden;
+  border:1px solid var(--border);background:var(--ink2);
+  transition:border-color .4s,transform .4s;
+}
+.team-card:hover{border-color:rgba(196,163,90,.4);transform:translateY(-6px)}
+.team-card:hover .team-overlay{opacity:1}
+.team-card:hover .team-btn{transform:translateY(0);opacity:1}
+.team-img{
+  height:320px;
+  background:linear-gradient(145deg,var(--ink2),var(--ink3));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.team-img img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;transition:transform .6s ease;
+  filter:brightness(.85) contrast(1.05);
+}
+.team-card:hover .team-img img{transform:scale(1.04)}
+.team-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,var(--ink2));
+  pointer-events:none;
+}
+.team-overlay{
+  position:absolute;inset:0;
+  background:rgba(7,6,10,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;transition:opacity .4s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:32px;text-align:center;z-index:5;
+}
+.team-overlay-bio{font-size:13px;color:rgba(245,242,236,.7);line-height:1.8;font-weight:300}
+.team-btn{
+  background:var(--gold);color:var(--ink);
+  padding:10px 24px;
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  border:none;transform:translateY(16px);opacity:0;
+  transition:transform .4s,opacity .4s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.team-body{padding:24px 28px 32px}
+.team-name{font-family:'Cormorant',serif;font-size:22px;font-weight:400;color:var(--white);margin-bottom:6px}
+.team-role{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.team-certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.team-cert{
+  font-family:'Syne',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid var(--border);padding:4px 10px;color:rgba(245,242,236,.4);
+}
+
+/* ── MODALS ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:5000;
+  background:rgba(7,6,10,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+  padding:24px;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--ink2);border:1px solid var(--border);
+  max-width:760px;width:100%;max-height:90vh;overflow-y:auto;
+  position:relative;
+  transform:translateY(40px) scale(.97);
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  background:none;border:1px solid var(--border);
+  color:var(--white);width:36px;height:36px;
+  font-size:16px;
+  transition:border-color .3s,color .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.modal-header{
+  display:grid;grid-template-columns:220px 1fr;
+  border-bottom:1px solid var(--border);
+}
+.modal-img{
+  background:linear-gradient(145deg,var(--ink2),var(--ink3));
+  overflow:hidden;
+}
+.modal-img img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;filter:brightness(.85);
+}
+.modal-info{padding:40px 36px 36px}
+.modal-name{font-family:'Cormorant',serif;font-size:32px;font-weight:300;color:var(--white);margin-bottom:8px}
+.modal-role{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.modal-body{padding:36px}
+.modal-body p{font-size:14px;color:rgba(245,242,236,.55);line-height:1.9;font-weight:300;margin-bottom:14px}
+.modal-section-title{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;margin-top:28px;font-weight:600;
+}
+.modal-badges{display:flex;flex-wrap:wrap;gap:8px}
+.modal-badge{
+  border:1px solid rgba(196,163,90,.3);color:var(--gold);
+  font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 14px;
+}
+.modal-cta{margin:32px 36px 36px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ── TECH / STATS ── */
+.tech-bg{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%)}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)}
+.tech-item{
+  padding:56px 36px;border-right:1px solid var(--border);text-align:center;
+  transition:background .3s;
+}
+.tech-item:last-child{border-right:none}
+.tech-item:hover{background:rgba(196,163,90,.02)}
+.tech-n{
+  font-family:'Cormorant',serif;
+  font-size:clamp(44px,5vw,64px);font-style:italic;font-weight:300;
+  color:var(--gold2);line-height:1;display:block;margin-bottom:10px;
+}
+.tech-l{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(245,242,236,.3)}
+.tech-features{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.tech-feat{
+  background:var(--glass);border:1px solid var(--border);
+  padding:36px 28px;transition:border-color .3s;
+}
+.tech-feat:hover{border-color:rgba(196,163,90,.25)}
+.tech-feat-icon{
+  width:48px;height:48px;margin-bottom:16px;
+  object-fit:cover;border-radius:2px;opacity:.8;
+}
+.tech-feat-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--white);margin-bottom:8px;letter-spacing:.5px}
+.tech-feat-desc{font-size:12px;color:rgba(245,242,236,.35);line-height:1.8;font-weight:300}
+
+/* ── TESTIMONIALS ── */
+.testi-section{background:var(--ink2);padding:120px 56px}
+.testi-slider-wrap{position:relative;overflow:hidden;margin-top:64px}
+.testi-track{display:flex;gap:24px;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.testi-card{
+  flex:0 0 calc(33.333% - 16px);
+  background:var(--glass);border:1px solid var(--border);
+  padding:44px 36px;
+  transition:border-color .3s,transform .3s;
+}
+.testi-card:hover{border-color:rgba(196,163,90,.25);transform:translateY(-4px)}
+.testi-stars{color:var(--gold);font-size:13px;letter-spacing:3px;margin-bottom:22px}
+.testi-quote{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:17px;color:rgba(245,242,236,.75);
+  line-height:1.8;margin-bottom:28px;
+}
+.testi-author{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.testi-proc{font-size:11px;color:rgba(245,242,236,.25);margin-top:3px}
+.testi-controls{display:flex;gap:12px;margin-top:40px;align-items:center}
+.testi-btn{
+  width:44px;height:44px;border:1px solid var(--border);
+  background:none;color:var(--white);font-size:16px;
+  transition:border-color .3s,background .3s,color .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.testi-btn:hover{border-color:var(--gold);background:var(--gold);color:var(--ink)}
+.testi-dots{display:flex;gap:8px}
+.t-dot{width:24px;height:2px;background:rgba(245,242,236,.2);transition:background .3s,width .3s}
+.t-dot.active{background:var(--gold);width:40px}
+
+/* ── GALLERY ── */
+.gallery-section{padding:120px 56px}
+.gallery-masonry{columns:3;column-gap:4px;margin-top:64px}
+.g-item{
+  break-inside:avoid;margin-bottom:4px;
+  background:var(--ink2);border:1px solid var(--border);
+  overflow:hidden;position:relative;
+  transition:border-color .4s,transform .3s;
+}
+.g-item:hover{border-color:rgba(196,163,90,.4);transform:translateY(-2px)}
+.g-item:hover .g-overlay{opacity:1}
+.g-item:hover .g-img{transform:scale(1.04)}
+.g-img{
+  width:100%;display:block;
+  object-fit:cover;
+  transition:transform .7s cubic-bezier(.16,1,.3,1);
+}
+.g-img.h1{height:280px}
+.g-img.h2{height:380px}
+.g-img.h3{height:220px}
+.g-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(7,6,10,.9) 0%, rgba(7,6,10,.4) 50%, transparent 100%);
+  opacity:0;transition:opacity .4s;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  padding:24px;
+}
+.g-overlay-label{
+  font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px;
+}
+.g-overlay-case{font-family:'Cormorant',serif;font-size:18px;color:var(--white);font-style:italic}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;inset:0;z-index:6000;
+  background:rgba(7,6,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.lightbox.open{opacity:1;pointer-events:all}
+.lb-content{
+  background:var(--ink2);border:1px solid var(--border);
+  max-width:760px;width:90%;position:relative;
+  transform:scale(.94);transition:transform .5s cubic-bezier(.16,1,.3,1);
+  overflow:hidden;
+}
+.lightbox.open .lb-content{transform:scale(1)}
+.lb-img-wrap{
+  height:400px;overflow:hidden;position:relative;
+}
+.lb-img-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  display:block;
+}
+.lb-img-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom, transparent 60%, var(--ink2) 100%);
+}
+.lb-body{padding:36px}
+.lb-close{
+  position:absolute;top:16px;right:16px;z-index:10;
+  background:rgba(7,6,10,.7);backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  color:var(--white);width:36px;height:36px;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,color .3s;
+}
+.lb-close:hover{border-color:var(--gold);color:var(--gold)}
+.lb-tag{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600;
+}
+.lb-title{font-family:'Cormorant',serif;font-size:28px;color:var(--white);margin-bottom:12px;font-style:italic}
+.lb-desc{font-size:13px;color:rgba(245,242,236,.45);line-height:1.85;font-weight:300;margin-bottom:28px}
+
+/* ── FAQ ── */
+.faq-section{background:var(--ink2);padding:120px 56px}
+.faq-list{margin-top:64px;max-width:860px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.faq-q-text{font-family:'Cormorant',serif;font-size:20px;font-weight:400;color:var(--white);transition:color .3s}
+.faq-item.open .faq-q-text{color:var(--gold2)}
+.faq-icon{
+  width:32px;height:32px;flex-shrink:0;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:14px;
+  transition:transform .4s,border-color .3s,background .3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--gold);background:rgba(196,163,90,.1)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),padding .5s}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:28px}
+.faq-a-text{font-size:14px;color:rgba(245,242,236,.45);line-height:1.9;font-weight:300}
+
+/* ── MAP / LOCATION ── */
+.location-section{padding:120px 56px}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
+.location-info{display:flex;flex-direction:column;gap:2px}
+.loc-item{
+  background:var(--glass);border:1px solid var(--border);
+  padding:28px 32px;
+  display:flex;gap:20px;align-items:flex-start;
+  transition:border-color .3s;
+}
+.loc-item:hover{border-color:rgba(196,163,90,.3)}
+.loc-icon{font-size:22px;flex-shrink:0;padding-top:2px}
+.loc-type{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600}
+.loc-val{font-size:15px;color:var(--white);font-weight:300}
+
+/* ── GOOGLE MAPS ── */
+.map-wrapper{
+  position:relative;height:440px;border:1px solid var(--border);overflow:hidden;
+}
+.map-wrapper iframe{
+  width:100%;height:100%;border:none;display:block;
+  filter:grayscale(1) invert(1) contrast(.85) brightness(.75) hue-rotate(180deg);
+  /* Dark map effect */
+}
+.map-overlay-top{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.4;
+}
+.map-overlay-bottom{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top, var(--ink) 0%, transparent 40%);
+  height:100px;pointer-events:none;
+}
+.map-badge{
+  position:absolute;bottom:20px;left:20px;z-index:10;
+  background:rgba(7,6,10,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);padding:12px 20px;
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);font-weight:600;
+  pointer-events:none;
+}
+.map-open-btn{
+  position:absolute;bottom:20px;right:20px;z-index:10;
+  background:var(--gold);color:var(--ink);
+  padding:10px 20px;text-decoration:none;
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  transition:background .3s;
+}
+.map-open-btn:hover{background:var(--gold2)}
+
+/* ── CONTACT FORM ── */
+.contact-section{padding:120px 56px;background:var(--ink2);border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:64px}
+.contact-form{background:var(--glass);border:1px solid var(--border);padding:48px}
+.form-group{margin-bottom:24px}
+.form-group label{
+  display:block;font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(245,242,236,.4);margin-bottom:8px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:var(--ink3);border:1px solid var(--border);
+  padding:14px 16px;font-family:'Jost',sans-serif;font-size:14px;
+  color:var(--white);transition:border-color .3s,background .3s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--gold);background:rgba(196,163,90,.05);
+}
+.form-group select option{background:var(--ink2);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{
+  background:var(--gold);color:var(--ink);border:none;
+  font-family:'Syne',sans-serif;font-size:11px;letter-spacing:2.5px;
+  text-transform:uppercase;font-weight:700;padding:14px 32px;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  cursor:pointer;transition:background .3s,transform .2s;
+}
+.btn-submit:hover{background:var(--gold2);transform:translateY(-2px)}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.form-success{
+  display:none;background:rgba(196,163,90,.08);border:1px solid rgba(196,163,90,.4);
+  padding:16px;margin-top:20px;font-size:13px;color:var(--gold2);
+  text-align:center;font-family:'Syne',sans-serif;letter-spacing:.5px;
+}
+
+/* ── FINAL CTA ── */
+.cta-section{
+  padding:160px 56px;text-align:center;
+  background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(196,163,90,.06),transparent 70%);
+}
+.cta-pre{
+  font-family:'Syne',sans-serif;font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:24px;font-weight:500;
+  position:relative;z-index:1;
+}
+.cta-title{
+  font-family:'Cormorant',serif;font-size:clamp(42px,6vw,80px);
+  font-weight:300;color:var(--white);line-height:1.05;margin-bottom:56px;
+  position:relative;z-index:1;
+}
+.cta-title em{font-style:italic;color:var(--gold2)}
+.cta-actions{display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+
+/* ── WA FLOAT ── */
+.wa-float{
+  position:fixed;bottom:32px;right:32px;z-index:9000;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;text-decoration:none;
+  display:flex;align-items:center;gap:12px;
+  padding:14px 24px;
+  font-family:'Syne',sans-serif;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;font-weight:700;
+  box-shadow:0 8px 40px rgba(37,211,102,.3);
+  transition:transform .3s,box-shadow .3s;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 12px 50px rgba(37,211,102,.45)}
+.wa-pulse{
+  width:8px;height:8px;background:#fff;border-radius:50%;
+  animation:pulse 2s infinite;flex-shrink:0;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);border-top:1px solid var(--border);
+  padding:80px 56px 40px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+  padding-bottom:60px;border-bottom:1px solid var(--border);
+}
+.footer-brand .nav-logo{display:inline-block;margin-bottom:20px}
+.footer-brand p{font-size:13px;color:rgba(245,242,236,.3);line-height:1.85;font-weight:300;max-width:280px}
+.footer-col-title{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600;
+}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links a{
+  font-size:13px;color:rgba(245,242,236,.35);text-decoration:none;
+  transition:color .3s;font-weight:300;
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:32px;flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:1.5px;color:rgba(245,242,236,.2)}
+.footer-social{display:flex;gap:16px}
+.social-link{
+  width:36px;height:36px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;text-decoration:none;
+  transition:border-color .3s,background .3s;
+}
+.social-link:hover{border-color:var(--gold);background:rgba(196,163,90,.1)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .contact-grid{grid-template-columns:1fr}
+  .about-grid,.location-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid,.tech-features{grid-template-columns:repeat(2,1fr)}
+  .ba-cases{grid-template-columns:repeat(2,1fr)}
+  .gallery-masonry{columns:2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  #nav{padding:16px 24px}
+  .nav-links,.nav-cta-btn{display:none}
+  .section-pad,.ba-section,.testi-section,.gallery-section,.faq-section,.location-section,.cta-section,.contact-section{padding:80px 24px}
+  .hero{padding:0 24px 60px}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:32px}
+  .hero-stats{gap:28px}
+  .services-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .tech-features{grid-template-columns:1fr}
+  .ba-cases{grid-template-columns:1fr}
+  .testi-track .testi-card{flex:0 0 100%}
+  .gallery-masonry{columns:1}
+  .footer-grid{grid-template-columns:1fr}
+  .modal-header{grid-template-columns:1fr}
+  .modal-img{min-height:200px}
+  body{cursor:auto}
+  #crsr{display:none}
+  .wa-float{bottom:20px;right:20px;padding:12px 18px}
+  .map-wrapper{height:300px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="crsr"><div class="c-dot"></div><div class="c-ring"></div></div>
+
+<div id="loader">
+  <div class="loader-logo">Dra. Vanesa <em>Gutiérrez</em></div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Dra. Vanesa <em>Gutiérrez</em></a>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#testimonios">Pacientes</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="https://wa.me/57XXXXXXXXXX" class="nav-cta-btn">Agendar cita</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-img"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Odontología Estética Premium · Bucaramanga · Colombia</div>
+  <h1 class="hero-title">
+    <span class="word">La</span> <span class="word">sonrisa</span><br>
+    <em><span class="indent"><span class="word">que</span> <span class="word">mereces.</span></span></em>
+  </h1>
+  <div class="hero-divider"></div>
+  <div class="hero-bottom">
+    <p class="hero-desc">Diseño de sonrisa, lentes cerámicos e implantes de alta estética. Cada tratamiento planificado digitalmente. Resultados que transforman vidas.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/57XXXXXXXXXX" class="btn-primary">Agenda tu valoración →</a>
+      <a href="#servicios" class="btn-ghost">Descubrir más</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="mq-track"><div class="mq-item">Diseño de Sonrisa</div><div class="mq-item">Lentes Cerámicos</div><div class="mq-item">Porcelain Veneers</div><div class="mq-item">Implantes Dentales</div><div class="mq-item">Estética Gingival</div><div class="mq-item">Blanqueamiento LED</div><div class="mq-item">5.0 ★ Google</div><div class="mq-item">14.9K Seguidores</div><div class="mq-item">Unicid SP Brasil</div><div class="mq-item">ANDESco</div><div class="mq-item">Diseño de Sonrisa</div><div class="mq-item">Lentes Cerámicos</div><div class="mq-item">Porcelain Veneers</div><div class="mq-item">Implantes Dentales</div><div class="mq-item">Estética Gingival</div><div class="mq-item">Blanqueamiento LED</div><div class="mq-item">5.0 ★ Google</div><div class="mq-item">14.9K Seguidores</div><div class="mq-item">Unicid SP Brasil</div><div class="mq-item">ANDESco</div></div></div>
+
+<!-- ABOUT DOCTOR -->
+<section class="section-pad" id="doctora">
+  <div class="about-grid">
+    <div class="about-visual rv">
+      <div class="about-visual-img"></div>
+      <div class="about-badge">★ 5.0 Google Reviews</div>
+      <div class="about-float">
+        <div class="about-float-item"><div class="n">14.9K</div><div class="l">Seguidores</div></div>
+        <div class="about-float-item"><div class="n">225+</div><div class="l">Casos</div></div>
+        <div class="about-float-item"><div class="n">55</div><div class="l">Reseñas</div></div>
+        <div class="about-float-item"><div class="n">100%</div><div class="l">Garantía</div></div>
+      </div>
+    </div>
+    <div class="about-text rv rv-d2">
+      <div class="s-label">La especialista</div>
+      <h2 class="s-title">Vanesa<br><em>Gutiérrez</em></h2>
+      <p class="about-p" style="margin-top:28px">Odontóloga especialista en estética dental y diseño de sonrisa, con formación avanzada en Unicid SP (Brasil) y ANDESco. Referente de estética dental en Bucaramanga con más de 14.900 seguidores en Instagram.</p>
+      <p class="about-p">Su metodología combina planificación digital de precisión con sensibilidad artística. Cada sonrisa es única — y cada resultado es aprobado por el paciente antes de ejecutar el primer procedimiento.</p>
+      <p class="about-p">Especialista en casos complejos de diseño de sonrisa, lentes cerámicos de porcelana y rehabilitación estética integral para pacientes que exigen excelencia.</p>
+      <div class="cert-row">
+        <span class="cert gold">Diseño de Sonrisa</span>
+        <span class="cert gold">Lentes Cerámicos</span>
+        <span class="cert">Unicid SP · Brasil</span>
+        <span class="cert">ANDESco</span>
+        <span class="cert">Implantología</span>
+        <span class="cert">Estética Gingival</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-pad services-bg" id="servicios">
+  <div class="rv">
+    <div class="s-label">Tratamientos</div>
+    <h2 class="s-title">Estética dental<br><em>de alto nivel</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card rv rv-d1">
+      <div class="svc-num">01</div>
+      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=200&h=120&q=80&auto=format&fit=crop" alt="Diseño de sonrisa" class="svc-icon-img" loading="lazy">
+      <div class="svc-name">Diseño de Sonrisa</div>
+      <p class="svc-desc">Planificación digital completa. Analizamos proporciones faciales, color y simetría para diseñar la sonrisa ideal para su rostro. Usted aprueba el resultado antes de comenzar.</p>
+      <span class="svc-arrow">→</span><div class="svc-line"></div>
+    </div>
+    <div class="svc-card rv rv-d2">
+      <div class="svc-num">02</div>
+      <img src="https://images.unsplash.com/photo-1601643157091-ce5c665179ab?w=200&h=120&q=80&auto=format&fit=crop" alt="Lentes cerámicos" class="svc-icon-img" loading="lazy">
+      <div class="svc-name">Lentes Cerámicos</div>
+      <p class="svc-desc">Carillas de porcelana ultrafinas que transforman color, forma y simetría. Smile design con porcelain veneers de alta resistencia. Natural, duradero e irreconocible como tratamiento.</p>
+      <span class="svc-arrow">→</span><div class="svc-line"></div>
+    </div>
+    <div class="svc-card rv rv-d3">
+      <div class="svc-num">03</div>
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=200&h=120&q=80&auto=format&fit=crop" alt="Implantes dentales" class="svc-icon-img" loading="lazy">
+      <div class="svc-name">Implantes Dentales</div>
+      <p class="svc-desc">Titanio grado médico con coronas de cerámica de última generación. Función y estética idénticas al diente natural. Solución permanente con garantía escrita.</p>
+      <span class="svc-arrow">→</span><div class="svc-line"></div>
+    </div>
+    <div class="svc-card rv rv-d1">
+      <div class="svc-num">04</div>
+      <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=200&h=120&q=80&auto=format&fit=crop" alt="Blanqueamiento LED" class="svc-icon-img" loading="lazy">
+      <div class="svc-name">Blanqueamiento LED</div>
+      <p class="svc-desc">Tecnología LED de última generación. Hasta 8 tonos de diferencia en 90 minutos. Protocolo exclusivo anti-sensibilidad para resultados inmediatos y duraderos.</p>
+      <span class="svc-arrow">→</span><div class="svc-line"></div>
+    </div>
+    <div class="svc-card rv rv-d2">
+      <div class="svc-num">05</div>
+      <img src="https://images.unsplash.com/photo-1588776814546-ec7e0d3c4b41?w=200&h=120&q=80&auto=format&fit=crop" alt="Ortodoncia estética" class="svc-icon-img" loading="lazy">
+      <div class="svc-name">Ortodoncia Estética</div>
+      <p class="svc-desc">Alineadores transparentes Invisalign y brackets estéticos de cerámica. Corrección de mordida sin sacrificar su imagen durante el tratamiento.</p>
+      <span class="svc-arrow">→</span><div class="svc-line"></div>
+    </div>
+    <div class="svc-card rv rv-d3">
+      <div class="svc-num">06</div>
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=200&h=120&q=80&auto=format&fit=crop" alt="Estética gingival" class="svc-icon-img" loading="lazy">
+      <div class="svc-name">Estética Gingival</div>
+      <p class="svc-desc">Remodelado de encías con láser de diodo para lograr la proporción perfecta. El detalle que convierte un buen diseño de sonrisa en uno extraordinario.</p>
+      <span class="svc-arrow">→</span><div class="svc-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="ba-section" id="resultados">
+  <div class="ba-header rv">
+    <div>
+      <div class="s-label">Transformaciones</div>
+      <h2 class="s-title">Antes y<br><em>después</em></h2>
+    </div>
+    <p class="ba-sub">Más de 225 casos documentados. Arrastre el control para comparar cada transformación en detalle.</p>
+  </div>
+  <div class="ba-container rv" id="baSlider">
+    <div class="ba-side ba-after"></div>
+    <div class="ba-side ba-before" id="baBefore"></div>
+    <div class="ba-handle-line" id="baHandle">
+      <div class="ba-handle-circle">⇔</div>
+    </div>
+    <span class="ba-tag left">Antes</span>
+    <span class="ba-tag right">Después · Lentes cerámicos</span>
+  </div>
+  <div class="ba-cases">
+    <div class="ba-case rv rv-d1"><div class="ba-case-tag">Caso · 01</div><div class="ba-case-name">Diseño de sonrisa completo</div><div class="ba-case-detail">10 lentes cerámicos · 3 semanas</div></div>
+    <div class="ba-case rv rv-d2"><div class="ba-case-tag">Caso · 02</div><div class="ba-case-name">Implante + corona cerámica</div><div class="ba-case-detail">Resultado definitivo · 4 meses</div></div>
+    <div class="ba-case rv rv-d3"><div class="ba-case-tag">Caso · 03</div><div class="ba-case-name">Blanqueamiento + remodelado</div><div class="ba-case-detail">1 sesión · 8 tonos de diferencia</div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-pad" id="equipo">
+  <div class="rv">
+    <div class="s-label">Nuestro equipo</div>
+    <h2 class="s-title">Especialistas<br><em>de excelencia</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card rv rv-d1" onclick="openModal('m1')">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=640&q=80&auto=format&fit=crop&crop=top" alt="Dra. Vanesa Gutiérrez" loading="lazy">
+        <div class="team-overlay">
+          <p class="team-overlay-bio">Especialista en diseño de sonrisa y lentes cerámicos. Formación internacional en Unicid SP Brasil y ANDESco. Referente en estética dental en Bucaramanga.</p>
+          <button class="team-btn" onclick="event.stopPropagation();openModal('m1')">Ver perfil completo</button>
+        </div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Dra. Vanesa Gutiérrez</div>
+        <div class="team-role">Directora · Odontología Estética</div>
+        <div class="team-certs"><span class="team-cert">Diseño de sonrisa</span><span class="team-cert">Lentes cerámicos</span><span class="team-cert">Unicid SP</span></div>
+      </div>
+    </div>
+    <div class="team-card rv rv-d2" onclick="openModal('m2')">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&h=640&q=80&auto=format&fit=crop&crop=top" alt="Dr. Andrés Morales" loading="lazy">
+        <div class="team-overlay">
+          <p class="team-overlay-bio">Especialista en implantología avanzada y cirugía oral. Más de 8 años colocando implantes con técnicas mínimamente invasivas y resultados predecibles.</p>
+          <button class="team-btn" onclick="event.stopPropagation();openModal('m2')">Ver perfil completo</button>
+        </div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Dr. Andrés Morales</div>
+        <div class="team-role">Implantología · Cirugía Oral</div>
+        <div class="team-certs"><span class="team-cert">Implantología</span><span class="team-cert">Cirugía oral</span><span class="team-cert">UIS</span></div>
+      </div>
+    </div>
+    <div class="team-card rv rv-d3" onclick="openModal('m3')">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&h=640&q=80&auto=format&fit=crop&crop=top" alt="Dra. Camila Restrepo" loading="lazy">
+        <div class="team-overlay">
+          <p class="team-overlay-bio">Ortodoncista certificada con experiencia en Invisalign y tratamientos de ortodoncia acelerada. Transforma mordidas complejas con resultados estéticos superiores.</p>
+          <button class="team-btn" onclick="event.stopPropagation();openModal('m3')">Ver perfil completo</button>
+        </div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Dra. Camila Restrepo</div>
+        <div class="team-role">Ortodoncia · Invisalign</div>
+        <div class="team-certs"><span class="team-cert">Invisalign</span><span class="team-cert">Ortodoncia</span><span class="team-cert">UNAB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="m1" onclick="closeModal('m1')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('m1')">✕</button>
+    <div class="modal-header">
+      <div class="modal-img"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=440&h=360&q=80&auto=format&fit=crop&crop=top" alt="Dra. Vanesa Gutiérrez" loading="lazy"></div>
+      <div class="modal-info">
+        <div class="modal-name">Dra. Vanesa Gutiérrez</div>
+        <div class="modal-role">Directora · Odontología Estética Premium</div>
+        <div class="modal-badges"><span class="modal-badge">5.0 ★ Google</span><span class="modal-badge">14.9K Instagram</span><span class="modal-badge">225+ casos</span></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p>Odontóloga especialista en estética dental y diseño de sonrisa, con formación avanzada en <strong style="color:var(--gold2)">Unicid SP (Brasil)</strong> y <strong style="color:var(--gold2)">ANDESco</strong>. Directora y fundadora de la clínica, con una visión única que une precisión técnica con sensibilidad artística.</p>
+      <p>Pionera en planificación digital de sonrisa en Bucaramanga. Cada tratamiento comienza con un análisis facial detallado y una simulación digital aprobada por el paciente antes de cualquier procedimiento.</p>
+      <div class="modal-section-title">Especialidades</div>
+      <div class="modal-badges"><span class="modal-badge">Diseño de sonrisa digital</span><span class="modal-badge">Lentes cerámicos</span><span class="modal-badge">Porcelain veneers</span><span class="modal-badge">Estética gingival</span><span class="modal-badge">Blanqueamiento LED</span></div>
+      <div class="modal-section-title">Formación y certificaciones</div>
+      <div class="modal-badges"><span class="modal-badge">Unicid SP · São Paulo, Brasil</span><span class="modal-badge">ANDESco Colombia</span><span class="modal-badge">Estética Dental Avanzada</span></div>
+    </div>
+    <div class="modal-cta"><a href="https://wa.me/57XXXXXXXXXX" class="btn-primary">Agendar con la Dra. Vanesa →</a><a href="https://instagram.com/dra.vanesagutierrez" class="btn-ghost" style="color:var(--gold)">📸 Instagram</a></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m2" onclick="closeModal('m2')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('m2')">✕</button>
+    <div class="modal-header">
+      <div class="modal-img"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=440&h=360&q=80&auto=format&fit=crop&crop=top" alt="Dr. Andrés Morales" loading="lazy"></div>
+      <div class="modal-info">
+        <div class="modal-name">Dr. Andrés Morales</div>
+        <div class="modal-role">Implantología · Cirugía Oral</div>
+        <div class="modal-badges"><span class="modal-badge">8+ años de experiencia</span><span class="modal-badge">Implantología avanzada</span></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p>Especialista en implantología avanzada y cirugía oral con más de 8 años de experiencia en procedimientos complejos. Su enfoque mínimamente invasivo garantiza recuperaciones rápidas y resultados predecibles.</p>
+      <div class="modal-section-title">Especialidades</div>
+      <div class="modal-badges"><span class="modal-badge">Implantes de titanio</span><span class="modal-badge">Cirugía sin bisturí</span><span class="modal-badge">Injertos óseos</span><span class="modal-badge">All-on-4</span></div>
+    </div>
+    <div class="modal-cta"><a href="https://wa.me/57XXXXXXXXXX" class="btn-primary">Agendar consulta →</a></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m3" onclick="closeModal('m3')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('m3')">✕</button>
+    <div class="modal-header">
+      <div class="modal-img"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=440&h=360&q=80&auto=format&fit=crop&crop=top" alt="Dra. Camila Restrepo" loading="lazy"></div>
+      <div class="modal-info">
+        <div class="modal-name">Dra. Camila Restrepo</div>
+        <div class="modal-role">Ortodoncista · Certificada Invisalign</div>
+        <div class="modal-badges"><span class="modal-badge">Invisalign Provider</span><span class="modal-badge">Ortodoncia acelerada</span></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p>Ortodoncista certificada por Invisalign con experiencia en casos complejos de maloclusión. Combina estética y funcionalidad para resultados que van más allá de alinear dientes.</p>
+      <div class="modal-section-title">Especialidades</div>
+      <div class="modal-badges"><span class="modal-badge">Invisalign</span><span class="modal-badge">Ortodoncia acelerada</span><span class="modal-badge">Brackets cerámicos</span><span class="modal-badge">Retención post-ortodoncia</span></div>
+    </div>
+    <div class="modal-cta"><a href="https://wa.me/57XXXXXXXXXX" class="btn-primary">Agendar valoración →</a></div>
+  </div>
+</div>
+
+<!-- TECH STATS -->
+<div class="tech-bg">
+  <div class="tech-grid">
+    <div class="tech-item rv"><span class="tech-n" data-count="14900">0</span><div class="tech-l">Seguidores Instagram</div></div>
+    <div class="tech-item rv rv-d1"><span class="tech-n">5.0★</span><div class="tech-l">Google Reviews</div></div>
+    <div class="tech-item rv rv-d2"><span class="tech-n" data-count="225">0</span><div class="tech-l">Casos publicados</div></div>
+    <div class="tech-item rv rv-d3"><span class="tech-n" data-count="12">0</span><div class="tech-l">Años de experiencia</div></div>
+  </div>
+  <div class="tech-features">
+    <div class="tech-feat rv">
+      <img src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=96&h=96&q=80&auto=format&fit=crop" alt="Planificación digital" class="tech-feat-icon" loading="lazy">
+      <div class="tech-feat-name">Planificación digital</div>
+      <div class="tech-feat-desc">Simulación 3D de su sonrisa antes de cualquier procedimiento. Usted aprueba el diseño final.</div>
+    </div>
+    <div class="tech-feat rv rv-d1">
+      <img src="https://images.unsplash.com/photo-1601643157091-ce5c665179ab?w=96&h=96&q=80&auto=format&fit=crop" alt="Porcelana de alta calidad" class="tech-feat-icon" loading="lazy">
+      <div class="tech-feat-name">Porcelana de alta calidad</div>
+      <div class="tech-feat-desc">Materiales cerámicos de laboratorios internacionales certificados. Duración y estética superiores.</div>
+    </div>
+    <div class="tech-feat rv rv-d2">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=96&h=96&q=80&auto=format&fit=crop" alt="Láser de diodo" class="tech-feat-icon" loading="lazy">
+      <div class="tech-feat-name">Láser de diodo</div>
+      <div class="tech-feat-desc">Remodelado gingival sin bisturí, sin puntos y con cicatrización inmediata. La diferencia en el resultado final.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonios">
+  <div class="rv">
+    <div class="s-label">Pacientes reales</div>
+    <h2 class="s-title">Lo que dicen<br><em>nuestros pacientes</em></h2>
+  </div>
+  <div class="testi-slider-wrap">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Me hice los lentes cerámicos con la Dra. Vanesa y quedé completamente transformada. El proceso fue exactamente como me lo explicó desde el principio. Mi sonrisa cambió mi vida."</p><div class="testi-author">María Camila C.</div><div class="testi-proc">Lentes cerámicos · 10 carillas</div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Vine desde Bogotá y valió cada peso del viaje. La planificación digital te muestra exactamente cómo vas a quedar antes de que hagan nada. Eso me dio una confianza total."</p><div class="testi-author">Andrés R.</div><div class="testi-proc">Diseño de sonrisa completo</div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Llevaba años con vergüenza de sonreír. La Dra. Vanesa no solo me cambió los dientes — me devolvió la seguridad. En tres semanas. No lo puedo creer todavía."</p><div class="testi-author">Valentina M.</div><div class="testi-proc">Diseño de sonrisa + blanqueamiento</div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"El implante quedó perfecto, idéntico al diente natural. El Dr. Andrés fue increíblemente preciso y la recuperación fue rapidísima. El equipo entero es de primer nivel."</p><div class="testi-author">Carlos E.</div><div class="testi-proc">Implante dental · corona cerámica</div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Excelente experiencia de principio a fin. Instalaciones impecables, equipo profesional y un resultado que superó mis expectativas. Ya les recomendé con 6 amigas."</p><div class="testi-author">Isabella P.</div><div class="testi-proc">Ortodoncia invisible · Invisalign</div></div>
+    </div>
+  </div>
+  <div class="testi-controls rv">
+    <button class="testi-btn" id="tPrev">←</button>
+    <button class="testi-btn" id="tNext">→</button>
+    <div class="testi-dots" id="tDots"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galeria">
+  <div class="rv">
+    <div class="s-label">Galería de resultados</div>
+    <h2 class="s-title">Casos<br><em>reales</em></h2>
+  </div>
+  <div class="gallery-masonry rv">
+    <div class="g-item" onclick="openLightbox('Lentes cerámicos · 8 carillas','Transformación completa de sonrisa con lentes de porcelana IPS e.max. Resultado: sonrisa más blanca, simétrica y natural.','https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=700&h=500&q=85&auto=format&fit=crop','Lentes cerámicos','8 carillas · Caso 01')">
+      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80&auto=format&fit=crop" alt="Lentes cerámicos resultado" class="g-img h2" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-label">Lentes cerámicos</div><div class="g-overlay-case">8 carillas · Caso 01</div></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('Diseño de sonrisa completo','Planificación digital + 10 lentes cerámicos + estética gingival por láser. Resultado en 3 semanas.','https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&h=500&q=85&auto=format&fit=crop','Diseño de sonrisa','Caso completo · 03')">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80&auto=format&fit=crop" alt="Diseño de sonrisa completo" class="g-img h1" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-label">Diseño de sonrisa</div><div class="g-overlay-case">Caso completo · 03</div></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('Blanqueamiento LED','8 tonos de diferencia en una sola sesión de 90 minutos. Protocolo anti-sensibilidad exclusivo.','https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=700&h=500&q=85&auto=format&fit=crop','Blanqueamiento','LED · Caso 02')">
+      <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80&auto=format&fit=crop" alt="Blanqueamiento LED resultado" class="g-img h3" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-label">Blanqueamiento</div><div class="g-overlay-case">LED · Caso 02</div></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('Implante + Corona cerámica','Implante de titanio con corona de circonio monolítico. Resultado definitivo idéntico al diente natural.','https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=700&h=500&q=85&auto=format&fit=crop','Implante dental','Circonio · Caso 04')">
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80&auto=format&fit=crop" alt="Implante dental cerámica" class="g-img h3" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-label">Implante dental</div><div class="g-overlay-case">Circonio · Caso 04</div></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('Estética gingival por láser','Remodelado de encías con láser de diodo sin puntos. Define la proporción perfecta entre tejido y dientes.','https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&h=500&q=85&auto=format&fit=crop','Estética gingival','Láser · Caso 05')">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80&auto=format&fit=crop" alt="Estética gingival resultado" class="g-img h2" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-label">Estética gingival</div><div class="g-overlay-case">Láser · Caso 05</div></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('Ortodoncia invisible · Invisalign','Corrección de mordida compleja con alineadores transparentes Invisalign. 14 meses de tratamiento.','https://images.unsplash.com/photo-1588776814546-ec7e0d3c4b41?w=700&h=500&q=85&auto=format&fit=crop','Invisalign','Ortodoncia · Caso 06')">
+      <img src="https://images.unsplash.com/photo-1588776814546-ec7e0d3c4b41?w=600&q=80&auto=format&fit=crop" alt="Ortodoncia Invisalign resultado" class="g-img h1" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-label">Invisalign</div><div class="g-overlay-case">Ortodoncia · Caso 06</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px" class="rv">
+    <a href="https://instagram.com/dra.vanesagutierrez" class="btn-ghost" style="display:inline-flex;align-items:center;gap:12px;color:var(--gold)">Ver los 225+ casos en Instagram →</a>
+  </div>
+</section>
+
+<!-- LIGHTBOX MEJORADO -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lb-content" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="" loading="lazy">
+    </div>
+    <div class="lb-body">
+      <div class="lb-tag" id="lbTag">Tratamiento</div>
+      <div class="lb-title" id="lbTitle">Título</div>
+      <p class="lb-desc" id="lbDesc">Descripción</p>
+      <a href="https://wa.me/57XXXXXXXXXX" class="btn-primary">Quiero este resultado →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="rv">
+    <div class="s-label">Preguntas frecuentes</div>
+    <h2 class="s-title">Todo lo que<br><em>necesita saber</em></h2>
+  </div>
+  <div class="faq-list rv rv-d1">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cuánto tiempo dura el procedimiento de lentes cerámicos?</span><div class="faq-icon">+</div></div><div class="faq-a"><p class="faq-a-text">El proceso completo de lentes cerámicos toma entre 2 y 3 semanas, divididas en dos o tres citas. En la primera se hace el análisis digital y la planificación. En la segunda se preparan los dientes y se colocan los provisionales. En la tercera cita se instalan los lentes definitivos de porcelana.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿El diseño de sonrisa duele?</span><div class="faq-icon">+</div></div><div class="faq-a"><p class="faq-a-text">No. Todos los procedimientos se realizan con anestesia local cuando es necesario. La gran mayoría de nuestros pacientes refieren mínimas o ninguna molestia durante y después del tratamiento. El protocolo de confort de la clínica garantiza una experiencia tranquila y sin estrés.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Puedo ver cómo quedaría mi sonrisa antes de comenzar?</span><div class="faq-icon">+</div></div><div class="faq-a"><p class="faq-a-text">Sí, siempre. Utilizamos planificación digital avanzada que genera una simulación real de su sonrisa final antes de cualquier procedimiento. Usted aprueba el diseño, solicita ajustes y solo cuando está 100% satisfecho comenzamos. Sin sorpresas.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cuánto duran los lentes cerámicos?</span><div class="faq-icon">+</div></div><div class="faq-a"><p class="faq-a-text">Con el cuidado adecuado, los lentes cerámicos de alta calidad duran entre 10 y 20 años. Utilizamos porcelana IPS e.max de laboratorios certificados internacionalmente. El mantenimiento es igual al de los dientes naturales: cepillado, hilo dental y revisiones periódicas.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Atienden pacientes de otras ciudades?</span><div class="faq-icon">+</div></div><div class="faq-a"><p class="faq-a-text">Sí. Recibimos pacientes de toda Colombia y del exterior. Organizamos el tratamiento de forma eficiente para minimizar el número de viajes. La primera valoración puede hacerse virtualmente por videollamada, y el plan de tratamiento se estructura para completarse en el menor número de visitas posible.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Tienen opciones de financiación?</span><div class="faq-icon">+</div></div><div class="faq-a"><p class="faq-a-text">Sí. Ofrecemos planes de pago flexibles y trabajamos con las principales tarjetas de crédito con planes de hasta 36 cuotas sin interés. También aceptamos Nequi, Daviplata y transferencias. Contáctenos para conocer las opciones disponibles para su caso específico.</p></div></div>
+  </div>
+</section>
+
+<!-- LOCATION + GOOGLE MAPS -->
+<section class="location-section" id="contacto">
+  <div class="rv">
+    <div class="s-label">Ubicación</div>
+    <h2 class="s-title">Estamos en<br><em>Bucaramanga</em></h2>
+  </div>
+  <div class="location-grid">
+    <div class="location-info rv">
+      <div class="loc-item"><span class="loc-icon">📍</span><div><div class="loc-type">Consultorio</div><div class="loc-val">Carrera 34 #36-33, Edificio Alto Prado, Bucaramanga, Santander</div></div></div>
+      <div class="loc-item"><span class="loc-icon">💬</span><div><div class="loc-type">WhatsApp · Citas</div><div class="loc-val">Respuesta en menos de 30 minutos</div></div></div>
+      <div class="loc-item"><span class="loc-icon">🕐</span><div><div class="loc-type">Horario de atención</div><div class="loc-val">Lunes a Viernes · 8:00am – 6:00pm<br>Sábados · 9:00am – 1:00pm</div></div></div>
+      <div class="loc-item"><span class="loc-icon">📸</span><div><div class="loc-type">Instagram</div><div class="loc-val">@dra.vanesagutierrez · 14.9K seguidores</div></div></div>
+      <div class="loc-item"><span class="loc-icon">⭐</span><div><div class="loc-type">Google Reviews</div><div class="loc-val">5.0 estrellas · 55 reseñas verificadas</div></div></div>
+    </div>
+    <div class="rv rv-d2">
+      <div class="map-wrapper">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.7!2d-73.1198!3d7.1193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e683f4d459ce34b%3A0x4b34b3a3c0f0b0b0!2sCarrera%2034%20%2336-33%2C%20Bucaramanga%2C%20Santander!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación Dra. Vanesa Gutiérrez - Bucaramanga"
+        ></iframe>
+        <div class="map-overlay-top"></div>
+        <div class="map-overlay-bottom"></div>
+        <div class="map-badge">📍 Cabecera del Llano · Bucaramanga</div>
+        <a href="https://maps.google.com/?q=Carrera+34+36-33+Bucaramanga+Santander+Colombia" class="map-open-btn" target="_blank" rel="noopener">Ver en Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-section" id="formulario">
+  <div class="rv">
+    <div class="s-label">Solicita información</div>
+    <h2 class="s-title">¿Listo para<br><em>transformar tu sonrisa?</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-form rv">
+      <form id="leadForm">
+        <div class="form-group"><label>Nombre completo *</label><input type="text" id="nombre" required autocomplete="name"></div>
+        <div class="form-group"><label>Correo electrónico *</label><input type="email" id="email" required autocomplete="email"></div>
+        <div class="form-group"><label>Teléfono (opcional)</label><input type="tel" id="telefono" autocomplete="tel"></div>
+        <div class="form-group"><label>Servicio de interés *</label>
+          <select id="servicioInteres" required>
+            <option value="">Selecciona un tratamiento</option>
+            <option>Diseño de sonrisa</option><option>Lentes cerámicos</option><option>Implantes dentales</option>
+            <option>Blanqueamiento LED</option><option>Ortodoncia estética</option><option>Estética gingival</option>
+            <option>Consulta general</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje o consulta</label><textarea id="mensaje" placeholder="¿Tienes alguna duda específica?"></textarea></div>
+        <button type="submit" class="btn-submit">Enviar mensaje →</button>
+        <div class="form-success" id="formSuccess">¡Gracias! Nos pondremos en contacto contigo a la brevedad.</div>
+      </form>
+    </div>
+    <div class="contact-info rv rv-d2">
+      <div class="loc-item"><span class="loc-icon">💬</span><div><div class="loc-type">Respuesta rápida</div><div class="loc-val">Te contestamos en menos de 30 minutos por WhatsApp o email.</div></div></div>
+      <div class="loc-item"><span class="loc-icon">🔒</span><div><div class="loc-type">Privacidad garantizada</div><div class="loc-val">Tus datos están seguros y no compartiremos tu información.</div></div></div>
+      <div class="loc-item"><span class="loc-icon">📅</span><div><div class="loc-type">Primera asesoría sin costo</div><div class="loc-val">Agenda una valoración inicial y conoce tu plan de tratamiento.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="rv">
+    <div class="cta-pre">¿Lista para transformarte?</div>
+    <h2 class="cta-title">Tu nueva sonrisa<br><em>empieza hoy</em></h2>
+    <div class="cta-actions">
+      <a href="https://wa.me/57XXXXXXXXXX?text=Hola%20Dra.%20Vanesa,%20quiero%20agendar%20una%20valoraci%C3%B3n%20de%20sonrisa" class="btn-primary" style="font-size:13px;padding:18px 48px">💬 Agendar por WhatsApp</a>
+      <a href="https://instagram.com/dra.vanesagutierrez" class="btn-ghost" style="color:rgba(245,242,236,.5)">Ver casos en Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Dra. Vanesa <em>Gutiérrez</em></a>
+      <p>Odontología estética premium en Bucaramanga. Diseño de sonrisa, lentes cerámicos e implantes de lujo. Resultados que transforman vidas.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Servicios</div>
+      <div class="footer-links"><a href="#servicios">Diseño de sonrisa</a><a href="#servicios">Lentes cerámicos</a><a href="#servicios">Implantes</a><a href="#servicios">Blanqueamiento</a><a href="#servicios">Ortodoncia</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Clínica</div>
+      <div class="footer-links"><a href="#doctora">La doctora</a><a href="#equipo">Nuestro equipo</a><a href="#resultados">Resultados</a><a href="#testimonios">Pacientes</a><a href="#faq">Preguntas</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <div class="footer-links"><a href="#contacto">Ubicación</a><a href="https://wa.me/57XXXXXXXXXX">WhatsApp</a><a href="https://instagram.com/dra.vanesagutierrez">Instagram</a><a href="https://maps.google.com" target="_blank" rel="noopener">Google Maps</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Dra. Vanesa Gutiérrez · Odontología Estética · Bucaramanga, Colombia</div>
+    <div class="footer-social">
+      <a href="https://instagram.com/dra.vanesagutierrez" class="social-link" aria-label="Instagram">📸</a>
+      <a href="https://wa.me/57XXXXXXXXXX" class="social-link" aria-label="WhatsApp">💬</a>
+      <a href="https://maps.google.com" class="social-link" aria-label="Ubicación">📍</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/57XXXXXXXXXX?text=Hola%20Dra.%20Vanesa,%20quiero%20agendar%20una%20valoraci%C3%B3n" class="wa-float">
+  <div class="wa-pulse"></div>
+  <span>Agendar cita</span>
+</a>
+
+<script>
+/* ── LOADER ── */
+(function(){
+  let pct=0;
+  const bar=document.getElementById('loaderBar'),
+        pctEl=document.getElementById('loaderPct'),
+        loader=document.getElementById('loader');
+  const interval=setInterval(()=>{
+    pct+=Math.random()*18+4;
+    if(pct>=100){
+      pct=100;clearInterval(interval);
+      setTimeout(()=>{
+        loader.style.opacity='0';
+        setTimeout(()=>{loader.style.display='none';initPage();},800);
+      },400);
+    }
+    bar.style.width=pct+'%';
+    pctEl.textContent=Math.floor(pct)+'%';
+  },120);
+})();
+
+function initPage(){
+  /* ── HERO ANIMATIONS ── */
+  const eyebrow=document.querySelector('.hero-eyebrow');
+  if(eyebrow){eyebrow.style.opacity='1';eyebrow.style.transform='translateY(0)';}
+  const words=document.querySelectorAll('.hero-title .word');
+  words.forEach((w,i)=>setTimeout(()=>w.classList.add('revealed'),i*100+300));
+  setTimeout(()=>{const d=document.querySelector('.hero-divider');if(d)d.classList.add('revealed');},800);
+  setTimeout(()=>{const b=document.querySelector('.hero-bottom');if(b)b.classList.add('revealed');},1000);
+  document.querySelectorAll('.orb').forEach(o=>o.style.opacity='1');
+
+  /* ── MOUSE PARALLAX ── */
+  document.addEventListener('mousemove',e=>{
+    const x=(e.clientX/window.innerWidth-.5)*30;
+    const y=(e.clientY/window.innerHeight-.5)*20;
+    const o1=document.querySelector('.orb1'),o2=document.querySelector('.orb2');
+    if(o1)o1.style.transform=`translate(${x}px,${y}px)`;
+    if(o2)o2.style.transform=`translate(${-x*.5}px,${-y*.5}px)`;
+  });
+
+  /* ── CUSTOM CURSOR ── */
+  const crsr=document.getElementById('crsr');
+  if(crsr && window.matchMedia('(pointer:fine) and (hover:hover)').matches){
+    let cx=0,cy=0,tx=0,ty=0;
+    document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;});
+    function animCursor(){
+      cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;
+      crsr.style.transform=`translate(${cx}px,${cy}px)`;
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    const hoverEls='a,button,.svc-card,.team-card,.faq-q,.ba-case,.g-item,.testi-card,.loc-item,.tech-item,.cert,.modal-badge,.footer-links a,.social-link,.wa-float,.nav-cta-btn,.btn-primary,.btn-ghost,.btn-submit,.map-open-btn';
+    const textEls='input,textarea,select';
+    const dragEls='#baSlider,.ba-container';
+
+    document.querySelectorAll(hoverEls).forEach(el=>{
+      el.addEventListener('mouseenter',()=>{document.body.classList.add('hov');document.body.classList.remove('cursor-text','cursor-drag');});
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+    });
+    document.querySelectorAll(textEls).forEach(el=>{
+      el.addEventListener('mouseenter',()=>{document.body.classList.add('cursor-text');document.body.classList.remove('hov','cursor-drag');});
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-text'));
+    });
+    document.querySelectorAll(dragEls).forEach(el=>{
+      el.addEventListener('mouseenter',()=>{document.body.classList.add('cursor-drag');document.body.classList.remove('hov','cursor-text');});
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-drag'));
+    });
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+  /* ── COUNTERS ── */
+  const countObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){animateNumber(e.target);countObs.unobserve(e.target);}
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>countObs.observe(el));
+
+  /* ── BEFORE/AFTER SLIDER ── */
+  const baSlider=document.getElementById('baSlider'),
+        baBefore=document.getElementById('baBefore'),
+        baHandle=document.getElementById('baHandle');
+  if(baSlider){
+    let dragging=false;
+    function setPos(x){
+      const r=baSlider.getBoundingClientRect();
+      let p=Math.min(Math.max((x-r.left)/r.width*100,3),97);
+      baBefore.style.clipPath=`inset(0 ${100-p}% 0 0)`;
+      baHandle.style.left=p+'%';
+    }
+    baSlider.addEventListener('mousedown',e=>{dragging=true;setPos(e.clientX);e.preventDefault();});
+    window.addEventListener('mousemove',e=>{if(dragging)setPos(e.clientX);});
+    window.addEventListener('mouseup',()=>{dragging=false;});
+    baSlider.addEventListener('touchstart',e=>{dragging=true;setPos(e.touches[0].clientX);},{passive:true});
+    window.addEventListener('touchmove',e=>{if(dragging)setPos(e.touches[0].clientX);});
+    window.addEventListener('touchend',()=>{dragging=false;});
+  }
+
+  /* ── TESTIMONIOS SLIDER ── */
+  const track=document.getElementById('testiTrack'),
+        prev=document.getElementById('tPrev'),
+        next=document.getElementById('tNext'),
+        dotsContainer=document.getElementById('tDots');
+  if(track){
+    const cards=Array.from(track.children);
+    let current=0;
+    const totalSlides=cards.length;
+    for(let i=0;i<totalSlides;i++){
+      const d=document.createElement('div');
+      d.className='t-dot'+(i===0?' active':'');
+      d.onclick=()=>goTo(i);
+      dotsContainer.appendChild(d);
+    }
+    function goTo(i){
+      if(i<0)i=0;if(i>=totalSlides)i=totalSlides-1;
+      current=i;
+      const cardWidth=cards[0].getBoundingClientRect().width+24;
+      track.style.transform=`translateX(-${i*cardWidth}px)`;
+      document.querySelectorAll('.t-dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+    }
+    if(prev)prev.onclick=()=>goTo(current-1);
+    if(next)next.onclick=()=>goTo(current+1);
+    const autoSlide=setInterval(()=>goTo(current+1<totalSlides?current+1:0),5000);
+    window.addEventListener('resize',()=>goTo(current));
+  }
+
+  /* ── FAQ ── */
+  window.toggleFaq=function(q){
+    const item=q.closest('.faq-item');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  };
+
+  /* ── MODALS ── */
+  window.openModal=function(id){
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow='hidden';
+  };
+  window.closeModal=function(id){
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow='';
+  };
+
+  /* ── LIGHTBOX MEJORADO ── */
+  window.openLightbox=function(title,desc,imgSrc,tag,caseLabel){
+    document.getElementById('lbTitle').textContent=title;
+    document.getElementById('lbDesc').textContent=desc;
+    document.getElementById('lbTag').textContent=tag||'Tratamiento';
+    const img=document.getElementById('lbImg');
+    img.src=imgSrc||'';img.alt=title;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow='hidden';
+  };
+  window.closeLightbox=function(){
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow='';
+  };
+
+  /* ── ESC KEY ── */
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-overlay.open,.lightbox.open').forEach(el=>{
+        el.classList.remove('open');document.body.style.overflow='';
+      });
+    }
+  });
+
+  /* ── FORMULARIO ── */
+  const form=document.getElementById('leadForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      const nombre=document.getElementById('nombre').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const telefono=document.getElementById('telefono').value.trim();
+      const servicio=document.getElementById('servicioInteres').value;
+      const mensaje=document.getElementById('mensaje').value.trim();
+      if(!nombre||!email||!servicio){alert('Por favor completa los campos obligatorios.');return;}
+      console.log('Nuevo lead:',{nombre,email,telefono,servicio,mensaje});
+      document.getElementById('formSuccess').style.display='block';
+      form.reset();
+      setTimeout(()=>document.getElementById('formSuccess').style.display='none',5000);
+    });
+  }
+
+  /* ── NAV + PROGRESS ── */
+  const nav=document.getElementById('nav'),progress=document.getElementById('progress');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',window.scrollY>80);
+    const doc=document.documentElement;
+    const p=(doc.scrollTop/(doc.scrollHeight-doc.clientHeight))*100;
+    if(progress)progress.style.width=p+'%';
+  },{passive:true});
+}
+
+/* ── NUMBER ANIMATION ── */
+function animateNumber(el){
+  const target=parseInt(el.dataset.count);
+  let current=0;
+  const duration=1800,stepTime=15;
+  const steps=duration/stepTime;
+  const increment=target/steps;
+  const timer=setInterval(()=>{
+    current+=increment;
+    if(current>=target){
+      el.textContent=target>=1000?(target/1000).toFixed(1)+'K':target;
+      clearInterval(timer);
+    } else {
+      const val=Math.floor(current);
+      el.textContent=val>=1000?(val/1000).toFixed(1)+'K':val;
+    }
+  },stepTime);
+}
+</script>
+</body>
+</html>
